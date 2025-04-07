@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Entrar no Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container login-box">
+    <h2>Bem-vindo ao Chat</h2>
+    <input type="text" id="username" placeholder="Digite seu nome">
+    <button onclick="enterChat()">Entrar</button>
+</div>
+
+<script>
+    function enterChat() {
+      const username = document.getElementById('username').value.trim();
+      if (username) {
+        localStorage.setItem("username", username);
+        window.location.href = "/chat.html";
+      } else {
+        alert("Por favor, digite seu nome.");
+      }
+    }
+
+    const inputFieldUsername = document.getElementById("username");
+    inputFieldUsername.addEventListener("keydown", function(event) {
+      console.log("Enter pressed");
+      if (event.key === "Enter") {
+        event.preventDefault(); // evita quebra de linha
+        const username = inputFieldUsername.value.trim();
+        if (username) {
+          localStorage.setItem("username", username);
+          window.location.href = "/chat.html";
+        }
+      }
+    });
+</script>
+</body>
+</html>
