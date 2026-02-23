@@ -7,13 +7,26 @@
 </head>
 <body>
 <div class="container chat-box">
-    <div class="header">
-        <h2>Chat em Tempo Real</h2>
-    </div>
-    <div id="messages" class="messages"></div>
-    <div class="input-container">
-        <input type="text" id="message" placeholder="Digite sua mensagem">
-        <button onclick="sendMessage()">Enviar</button>
+    <div class="messages-container">
+        <div class="header">
+            <h2>Chat em Tempo Real</h2>
+
+            <!-- botão para abrir dropdown -->
+            <button id="toggle-users" class="user-toggle-btn">Participantes ▼</button>
+
+            <!-- dropdown escondido por padrão -->
+            <div id="user-dropdown" class="user-dropdown hidden">
+                <ul id="users"></ul>
+            </div>
+
+            <div id="typing-indicator" class="typing-indicator"></div>
+        </div>
+
+        <div id="messages" class="messages"></div>
+        <div class="input-container">
+            <input type="text" id="message" placeholder="Digite sua mensagem">
+            <button onclick="sendMessage()">Enviar</button>
+        </div>
     </div>
 </div>
 <script src="script.js"></script>
